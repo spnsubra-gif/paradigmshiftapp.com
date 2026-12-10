@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<title>Lunga Launch Promo</title>
-<meta name="description" content="Coming soon to the App Store and Google Play: up to Rp 50,000 off your first scooter, laundry or massage booking in Canggu. Claim your code on WhatsApp and get notified when Lunga launches.">
+<title>Lunga · Scooters, laundry and massage in Canggu</title>
+<meta name="description" content="Now on the App Store and Google Play: scooters, laundry and massage in Canggu, brought to your villa. Use code LUNGA20 for 20% off your first booking, up to Rp 50,000.">
 <link rel="canonical" href="https://paradigmshiftapp.com/lunga/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lunga">
-<meta property="og:title" content="Lunga · Up to Rp 50,000 off on launch day">
-<meta property="og:description" content="Coming soon to the App Store and Google Play: up to Rp 50,000 off your first scooter, laundry or massage booking in Canggu. Claim your code on WhatsApp and get notified when Lunga launches.">
+<meta property="og:title" content="Lunga · 20% off your first booking">
+<meta property="og:description" content="Now on the App Store and Google Play: scooters, laundry and massage in Canggu, brought to your villa. Use code LUNGA20 for 20% off your first booking, up to Rp 50,000.">
 <meta property="og:url" content="https://paradigmshiftapp.com/lunga/">
 <meta property="og:image" content="https://paradigmshiftapp.com/lunga/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,24 +19,19 @@
 <meta name="theme-color" content="#8B2332">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238B2332'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23F6F1E8'%3EL%3C/text%3E%3C/svg%3E">
 <script>
-// Which ad brought the visitor (?ref=ad-laundry and so on), set before the page draws so the right line shows at once.
+// Which ad brought the visitor (?ref=ad-launch-laundry and so on), set before the page draws so the right line shows at once.
+// Launched 9 Dec 2026: one public code for everyone, LUNGA20 (the waitlist's personal codes still work for those who claimed them).
 (function () {
   var k = "all";
   try { var m = (new URLSearchParams(location.search).get("ref") || "").toLowerCase().match(/scooter|laundry|massage/); if (m) k = m[0]; } catch (e) {}
   var d = document.documentElement; d.setAttribute("data-k", k); d.className += " js";
   window.LUNGA_ART = "art-" + (k === "all" ? "scooter" : k) + ".webp";
-  // This visitor's own code: five random letters (no vowels, so never a word) and 20 for the 20%, like MHNDK20.
-  // Kept in this browser, so coming back shows the same code.
-  var A = "BCDFGHJKLMNPRSTVXZ", c = null, r = [], i;
-  try { c = localStorage.getItem("lunga_code"); } catch (e) {}
-  if (!/^[BCDFGHJKLMNPRSTVXZ]{5}20$/.test(c || "")) {
-    try { var u = new Uint32Array(5); crypto.getRandomValues(u); for (i = 0; i < 5; i++) r.push(u[i]); }
-    catch (e) { for (i = 0; i < 5; i++) r.push(Math.floor(Math.random() * 4294967296)); }
-    c = ""; for (i = 0; i < 5; i++) c += A.charAt(r[i] % A.length);
-    c += "20";
-    try { localStorage.setItem("lunga_code", c); } catch (e) {}
-  }
-  window.LUNGA_CODE = c;
+  // The visitor's phone puts its own store's button first.
+  var ua = navigator.userAgent || "", os = "other";
+  if (/android/i.test(ua)) os = "android";
+  else if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) os = "ios";
+  d.setAttribute("data-os", os);
+  window.LUNGA_CODE = "LUNGA20";
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap">
@@ -83,7 +78,7 @@ html[data-k="massage"] .v-massage, html:not([data-k]) .v-all { display: inline; 
 .t-offer { margin: 0; font: 700 21px/1.2 var(--font); }
 .for { color: #5E504B; font-size: 15.5px; line-height: 1.35; margin: 4px auto 0; max-width: 22em; text-wrap: balance; }
 .claim { color: var(--sand); font: 600 17px/1.35 var(--font); margin: 16px auto 0; max-width: 21em; text-wrap: balance; }
-/* Coming soon (3 Nov): no launch date yet, so one line where the countdown was. */
+/* Live on both stores since 9 Dec 2026. */
 .launch { position: relative; z-index: 1; margin: 20px auto 0; text-align: center; }
 .l-label { margin: 0 auto; max-width: 22em; color: var(--sand); font: 700 16.5px/1.35 var(--font); letter-spacing: .08em; text-transform: uppercase; text-wrap: balance; }
 
@@ -94,6 +89,13 @@ html[data-k="massage"] .v-massage, html:not([data-k]) .v-all { display: inline; 
 .wa-btn:hover { background: #FFFFFF; }
 .wa-btn:active { transform: scale(.98); }
 .wa-btn svg { width: 24px; height: 24px; flex: none; }
+/* Live (9 Dec): two store buttons in place of the WhatsApp claim, store names as plain text (no store badges). */
+.stores { display: flex; flex-direction: column; gap: 10px; }
+html[data-os="android"] #android { order: -1; }
+.store-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+.store-txt small { font: 600 12.5px/1.1 var(--font); letter-spacing: .02em; opacity: .85; }
+.store-btn.second { background: transparent; color: var(--sand); box-shadow: inset 0 0 0 2px rgba(246, 241, 232, .7); }
+.store-btn.second:hover { background: rgba(255, 255, 255, .08); }
 .how { color: var(--blush); font-size: 13.5px; margin: 10px 0 0; text-align: center; }
 .how strong { color: var(--sand); font-weight: 600; }
 .after { color: var(--sand); font-size: 14px; margin: 8px 0 0; text-align: center; }
@@ -172,50 +174,24 @@ html.js #art, .art.nojs { display: block; }
 
   <main>
     <section class="hero" aria-labelledby="offer">
-      <p class="eyebrow">Launch day promo</p>
+      <p class="eyebrow">Lunga is live</p>
       <div class="ticket">
         <h1 class="t-head" id="offer"><span class="t-label">Your code</span><span class="t-code" id="code">LUNGA20</span></h1>
-        <script>document.getElementById("code").textContent = window.LUNGA_CODE || "LUNGA20";</script>
         <div class="t-tear" aria-hidden="true"></div>
-        <p class="t-offer">Up to Rp 50,000 off</p>
+        <p class="t-offer">20% off, up to Rp 50,000</p>
         <p class="for"><span class="v v-all">on your first scooter, laundry or massage booking</span><span class="v v-scooter">on your first scooter rental</span><span class="v v-laundry">on your first laundry pickup</span><span class="v v-massage">on your first massage at your villa</span></p>
       </div>
       <div class="launch">
-        <p class="l-label">Coming soon to the App Store and Google Play</p>
+        <p class="l-label">Now on the App Store and Google Play</p>
       </div>
-      <p class="claim" id="claim">Claim it and get notified when Lunga launches.</p>
+      <p class="claim">Download Lunga and use the code on your first booking.</p>
 
-      <div class="notify" id="notify">
-        <a class="wa-btn" id="wa" href="https://wa.me/6584944709?text=Hi%20Lunga%21%20I%27d%20like%20to%20claim%20my%20code%20LUNGA20%20and%20get%20notified%20when%20Lunga%20launches%20%5BWEB%5D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg><span>Claim on WhatsApp</span></a>
-        <p class="how">WhatsApp opens with the message ready.<br><strong>Just tap send.</strong></p>
-        <p class="after" id="after" hidden>Didn't open? WhatsApp us on <a href="https://wa.me/6584944709">+65 8494 4709</a> with your code, <strong id="code-again">LUNGA20</strong>.</p>
+      <div class="notify stores" id="stores">
+        <a class="wa-btn store-btn" id="ios" href="https://apps.apple.com/app/id6827905890" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span class="store-txt"><small>Download on the</small>App Store</span></a>
+        <a class="wa-btn store-btn second" id="android" href="https://play.google.com/store/apps/details?id=app.lunga" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span class="store-txt"><small>Get it on</small>Google Play</span></a>
       </div>
-
-      <div class="alt" id="alt">
-        <button class="linkbtn" type="button" id="use-email" aria-expanded="false" aria-controls="email-wrap">No WhatsApp? Use email</button>
-        <div class="email-wrap" id="email-wrap" hidden>
-          <form id="waitlist-form" novalidate>
-            <label class="sr" for="email">Email address</label>
-            <div class="field">
-              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off"
-                     spellcheck="false" enterkeyhint="go" placeholder="Your email" required>
-              <button class="cta" type="submit" id="submit">Notify me</button>
-            </div>
-            <div class="hp" aria-hidden="true"><label for="lunga-check">Leave this empty</label><input id="lunga-check" name="lunga_check" type="text" tabindex="-1" autocomplete="off"></div>
-            <p id="status" class="status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-
-      <div id="done" class="done" hidden>
-        <h2 id="done-title">You're on the list</h2>
-        <p id="done-text">We'll email you your code when Lunga launches.</p>
-        <div class="share-row">
-          <a class="share" id="share-wa" href="https://wa.me/?text=Lunga%20https%3A%2F%2Fparadigmshiftapp.com%2Flunga%2F%3Fref%3Dfriend-wa" target="_blank" rel="noopener">Share on WhatsApp</a>
-          <button class="share ghost" type="button" id="share">Share to other apps</button>
-        </div>
-        <p id="share-status" class="status note" role="status" aria-live="polite"></p>
-      </div>
+      <p class="how">Free to download. Book in a tap and pay by card in the app.</p>
+      <p class="after">Questions? WhatsApp us on <a href="https://wa.me/6584944709">+65 8494 4709</a>.</p>
     </section>
 
     <section class="about" aria-labelledby="about-title">
@@ -226,7 +202,7 @@ html.js #art, .art.nojs { display: block; }
       <noscript><img class="art nojs" src="art-scooter.webp" alt="" width="840" height="519"></noscript>
     </section>
 
-    <p class="fine">20% off your first booking, up to Rp 50,000, valid for 30 days from launch. One code per person, and it only works once it's claimed.
+    <p class="fine">20% off your first booking with code LUNGA20, up to Rp 50,000, valid for 30 days from launch. One use per person.
       <a href="https://paradigmshiftapp.com/privacy/lunga/">Privacy</a></p>
     <details class="rules" id="rules">
       <summary>Scooter giveaway rules</summary>
@@ -243,104 +219,48 @@ html.js #art, .art.nojs { display: block; }
     </details>
   </main>
 </div>
+<script>
+// The phone's own store gets the filled button.
+if (document.documentElement.getAttribute("data-os") === "android") {
+  document.getElementById("android").classList.remove("second"); document.getElementById("ios").classList.add("second");
+}
+</script>
 <script src="config.js"></script>
 <script>
-// Email sign-ups (the fallback) go to the lunga_waitlist table in Supabase exactly as before. The publishable key lives
-// in config.js next to this page, so this file can be replaced without losing it.
+// The counter as before: an anonymous row in lunga_page_events when the page opens ("view") and when a store button is
+// tapped ("claim_tap", the source ending :ios or :android), with the ref tag; no names, numbers or emails. Insert-only:
+// the public key can't read it back. It never blocks the page, and a count that fails is simply lost. The publishable
+// key lives in config.js next to this page.
 const LUNGA_CONFIG = {
   supabaseUrl: "https://lrsqcbpiwsvhxdfeyrdk.supabase.co",
-  supabaseKey: (typeof window.LUNGA_KEY === "string" && window.LUNGA_KEY) || "PASTE_SUPABASE_PUBLISHABLE_KEY",
-  table: "lunga_waitlist",
-  shareUrl: "https://paradigmshiftapp.com/lunga/",
-  waNumber: "6584944709"
+  supabaseKey: (typeof window.LUNGA_KEY === "string" && window.LUNGA_KEY) || "PASTE_SUPABASE_PUBLISHABLE_KEY"
 };
 
 (function () {
   const $ = (id) => document.getElementById(id);
   let source = "direct";
   try { const ref = new URLSearchParams(window.location.search).get("ref"); if (ref) source = ref.slice(0, 60); } catch (e) {}
-
-  // WhatsApp: the message is written for them and ends with where they came from, e.g. [LAUNDRY] for ?ref=ad-laundry,
-  // [IG] for ?ref=ig, [WEB] with no ref, so each WhatsApp sign-up can be traced to its ad or post.
-  const code = (source === "direct" ? "WEB" : source.replace(/^ad-/i, "").replace(/[^a-z0-9-]/gi, "").toUpperCase().slice(0, 20)) || "WEB";
   const promo = window.LUNGA_CODE || "LUNGA20";
-  // The giveaway closed on 2 Nov and launch has no date yet (3 Nov): claiming the code now gets them notified at launch.
-  const waText = "Hi Lunga! I'd like to claim my code " + promo + " and get notified when Lunga launches [" + code + "]";
-  // A link straight to the rules (paradigmshiftapp.com/lunga/#rules, as in the WhatsApp auto-reply) opens them too.
-  if (location.hash === "#rules") { $("rules").open = true; setTimeout(() => $("rules").scrollIntoView(), 50); }
-  $("code-again").textContent = promo;
-  const wa = $("wa");
-  wa.href = "https://wa.me/" + LUNGA_CONFIG.waNumber + "?text=" + encodeURIComponent(waText);
-  wa.addEventListener("click", () => { setTimeout(() => { $("after").hidden = false; }, 1500); });
-
-  // Email fallback
-  const form = $("waitlist-form"), statusEl = $("status"), submit = $("submit"), email = $("email");
   const isConfigured = () => /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(LUNGA_CONFIG.supabaseUrl) &&
                              !/^PASTE_/.test(LUNGA_CONFIG.supabaseKey) && LUNGA_CONFIG.supabaseKey.length > 20;
-
-  // Counter (23 Oct): an anonymous row in lunga_page_events when the page opens ("view") and when Claim is tapped
-  // ("claim_tap"), with the ref tag and this visitor's code; no names, numbers or emails. Insert-only: the public key
-  // can't read it back. It never blocks the page, and a count that fails is simply lost.
-  function track(event) {
+  function track(event, src) {
     if (!isConfigured()) return;
     const headers = { "apikey": LUNGA_CONFIG.supabaseKey, "Content-Type": "application/json", "Prefer": "return=minimal" };
     if (/^eyJ/.test(LUNGA_CONFIG.supabaseKey)) headers["Authorization"] = "Bearer " + LUNGA_CONFIG.supabaseKey;
-    const opts = { method: "POST", headers, body: JSON.stringify({ event, source: source.slice(0, 60), code: promo }) };
+    const opts = { method: "POST", headers, body: JSON.stringify({ event, source: (src || source).slice(0, 60), code: promo }) };
     const url = LUNGA_CONFIG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/lunga_page_events";
     try { fetch(url, Object.assign({ keepalive: true }, opts)).catch(() => fetch(url, opts).catch(() => {})); } catch (e) {}
   }
   track("view");
-  wa.addEventListener("click", () => track("claim_tap"));
 
-  $("use-email").addEventListener("click", () => {
-    const open = $("email-wrap").hidden;
-    $("email-wrap").hidden = !open; $("use-email").setAttribute("aria-expanded", String(open));
-    if (open) email.focus();
-  });
-  function setStatus(text, kind) { statusEl.textContent = text; statusEl.className = "status" + (kind ? " " + kind : ""); }
-  function showDone(already) {
-    if (already) $("done-title").textContent = "You're already on the list";
-    $("notify").hidden = true; $("alt").hidden = true; $("done").hidden = false;
-    $("done-title").setAttribute("tabindex", "-1"); $("done-title").focus();
-  }
-  email.addEventListener("input", () => { email.removeAttribute("aria-invalid"); if (statusEl.classList.length === 1) setStatus(""); });
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const value = email.value.trim().toLowerCase();
-    if ($("lunga-check").value) { showDone(false); return; }           // only bots fill the hidden box
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value) || value.length > 254) {
-      email.setAttribute("aria-invalid", "true"); email.focus();
-      setStatus(value ? "That email doesn't look right. Try again." : "Type your email to join.");
-      return;
-    }
-    if (!isConfigured()) { setStatus("Preview only. Sign-ups aren't connected here, so nothing was saved.", "note"); return; }
-    submit.disabled = true; submit.textContent = "Joining…"; setStatus("");
-    const headers = { "apikey": LUNGA_CONFIG.supabaseKey, "Content-Type": "application/json", "Prefer": "return=minimal" };
-    if (/^eyJ/.test(LUNGA_CONFIG.supabaseKey)) headers["Authorization"] = "Bearer " + LUNGA_CONFIG.supabaseKey;
-    try {
-      const res = await fetch(LUNGA_CONFIG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + LUNGA_CONFIG.table, {
-        method: "POST", headers, body: JSON.stringify({ email: value, source })
-      });
-      if (res.ok) { showDone(false); return; }
-      if (res.status === 409) { showDone(true); return; }
-      throw new Error("HTTP " + res.status);
-    } catch (err) {
-      setStatus("That didn't go through. Check your connection and try again.");
-    } finally {
-      submit.disabled = false; submit.textContent = "Notify me";
-    }
-  });
+  // Google Play keeps the ad's ref for its install reports (utm_campaign); the App Store link stays plain.
+  const utm = "utm_source=paradigmshiftapp&utm_medium=" + (source === "direct" ? "web" : "referral") + "&utm_campaign=" + encodeURIComponent(source);
+  $("android").href = "https://play.google.com/store/apps/details?id=app.lunga&referrer=" + encodeURIComponent(utm);
+  $("ios").addEventListener("click", () => track("claim_tap", source.slice(0, 54) + ":ios"));
+  $("android").addEventListener("click", () => track("claim_tap", source.slice(0, 50) + ":android"));
 
-  // Sharing after an email sign-up, as before
-  const text = "Scooters, laundry and massage in Canggu, booked in a tap. Coming soon to the App Store and Google Play, with up to Rp 50,000 off your first booking.";
-  $("share-wa").href = "https://wa.me/?text=" + encodeURIComponent(text + " " + LUNGA_CONFIG.shareUrl + "?ref=friend-wa");
-  $("share").addEventListener("click", async () => {
-    const url = LUNGA_CONFIG.shareUrl + "?ref=friend";
-    const out = $("share-status");
-    if (navigator.share) { try { await navigator.share({ title: "Lunga", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-    try { await navigator.clipboard.writeText(url); out.textContent = "Link copied. Paste it in your chat."; }
-    catch (e) { out.innerHTML = ""; const s = document.createElement("span"); s.className = "sharelink"; s.textContent = url; out.append("Copy this link ", s); }
-  });
+  // A link straight to the giveaway rules (paradigmshiftapp.com/lunga/#rules) still opens them.
+  if (location.hash === "#rules") { $("rules").open = true; setTimeout(() => $("rules").scrollIntoView(), 50); }
 })();
 </script>
 </body>
