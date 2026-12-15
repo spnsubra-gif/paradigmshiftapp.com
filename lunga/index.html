@@ -263,5 +263,31 @@ const LUNGA_CONFIG = {
   if (location.hash === "#rules") { $("rules").open = true; setTimeout(() => $("rules").scrollIntoView(), 50); }
 })();
 </script>
+<script>
+/* Store jump: a link with go=store sends phones straight to their own store
+   (iPhone: App Store, Android: Google Play) and logs it as a store tap.
+   Computers, and links without go=store, see the page as normal. */
+(function () {
+  function jump() {
+    try {
+      if (new URLSearchParams(location.search).get('go') !== 'store') return;
+      var ua = navigator.userAgent || '';
+      var id = /iPhone|iPad|iPod/i.test(ua) ? 'ios' : (/Android/i.test(ua) ? 'android' : '');
+      var a = id && document.getElementById(id);
+      if (!a || !a.href) return;
+      var stop = function (e) { e.preventDefault(); };
+      a.addEventListener('click', stop);
+      a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      a.removeEventListener('click', stop);
+      setTimeout(function () { location.replace(a.href); }, 300);
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(jump, 0); });
+  } else {
+    setTimeout(jump, 0);
+  }
+})();
+</script>
 </body>
 </html>
