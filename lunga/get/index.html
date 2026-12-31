@@ -39,18 +39,18 @@ body { font: 400 16px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", R
          box-shadow: 0 28px 60px rgba(70, 20, 30, .28), 0 6px 16px rgba(0, 0, 0, .18), inset 0 0 0 1.5px #3b3b40; }
 .screen { position: absolute; inset: 1.62% 3.3%; border-radius: 12% / 5.8%; overflow: hidden; background: #FFFFFF; }   /* even bezel on any screen size */
 /* inside: the Lunga map with its vendors, blurred */
-.map { position: absolute; inset: -2%; background: url(map-bg.webp) center 30% / cover no-repeat; }
+.map { position: absolute; inset: -2%; background: url(map-bg.webp) center / cover no-repeat; }
 .veil { position: absolute; inset: 0;
-        background: radial-gradient(130% 62% at 50% 64%, rgba(255,255,255,.94) 0%, rgba(255,255,255,.7) 38%, rgba(255,255,255,.18) 74%, rgba(255,255,255,0) 100%); }
+        background: radial-gradient(120% 52% at 50% 55%, rgba(255,255,255,.94) 0%, rgba(255,255,255,.68) 40%, rgba(255,255,255,.12) 78%, rgba(255,255,255,0) 100%); }
 .cam { position: absolute; z-index: 3; top: 2.1%; left: 50%; transform: translateX(-50%); width: 29%; height: 3.3%; background: #141416; border-radius: 999px; }
 /* on top: the logo, then the store badge */
-.content { position: absolute; z-index: 2; left: 0; right: 0; top: 47%; display: flex; flex-direction: column; align-items: center; }
+.content { position: absolute; z-index: 2; left: 0; right: 0; top: 39%; display: flex; flex-direction: column; align-items: center; }
 .icon { width: 31%; height: auto; border-radius: 22.5%; display: block; box-shadow: 0 12px 28px rgba(139, 35, 50, .32); }
 .cta { margin-top: 9%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .badge { display: block; line-height: 0; border-radius: 10px; }
 .badge img { display: block; }
-#ios img { height: 46px; width: auto; }
-#android img { height: 68px; width: auto; margin: -11px -3px; }   /* Google's badge picture carries its own padding */
+#ios img { height: 54px; width: auto; }
+#android img { height: 80px; width: auto; margin: -13px -4px; }   /* Google's badge picture carries its own padding */
 html[data-os="ios"] #android, html[data-os="android"] #ios { display: none; }
 :focus-visible { outline: 3px solid #8B2332; outline-offset: 3px; }
 </style>
