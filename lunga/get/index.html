@@ -52,6 +52,7 @@ body { font: 400 16px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", R
 #ios img { height: 54px; width: auto; }
 #android img { height: 80px; width: auto; margin: -13px -4px; }   /* Google's badge picture carries its own padding */
 html[data-os="ios"] #android, html[data-os="android"] #ios { display: none; }
+html[data-os="ios"] body, html[data-os="android"] body { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid #8B2332; outline-offset: 3px; }
 </style>
 </head>
@@ -100,6 +101,16 @@ html[data-os="ios"] #android, html[data-os="android"] #ios { display: none; }
   $("android").href = play;
   ["ios", "ios-alt"].forEach(function (id) { var el = $(id); if (el) el.addEventListener("click", function () { track("claim_tap", source.slice(0, 50) + ":ios"); }); });
   ["android", "android-alt"].forEach(function (id) { var el = $(id); if (el) { el.href = play; el.addEventListener("click", function () { track("claim_tap", source.slice(0, 46) + ":android"); }); } });
+
+  // On a phone, a tap anywhere on the page opens that phone's store (the badge itself still works as a link).
+  var osNow = document.documentElement.getAttribute("data-os");
+  if (osNow === "ios" || osNow === "android") {
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("a")) return;   // a tap on the badge is handled by the link
+      var link = $(osNow);
+      if (link) link.click();
+    });
+  }
 
   // Meta ads on a phone: open that phone's own store straight away, once the page has loaded (so Meta still counts the
   // visit). Counted as claim_tap with the source ending :ios-auto or :android-auto, so jumps aren't mixed up with taps.
