@@ -9,9 +9,10 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="icon.png">
+<link rel="preload" as="image" href="phone.webp" type="image/webp">
 <script>
 // Set before the page draws: which service the ad was about (?ref=gads-massage and so on) and which phone this is,
-// so the right store button shows at once (the page is only the logo and the store button, Suria 31 Dec). Google ads: no automatic jump to a store (Google treats
+// so the right store badge shows at once (the page is the logo, the app on a phone, and the store badge). Google ads: no automatic jump to a store (Google treats
 // that as a redirect), the visitor taps. Meta ads (ref starting with "meta") on a phone: straight to the store (31 Dec).
 (function () {
   var d = document.documentElement, k = "all", os = "other";
@@ -24,57 +25,33 @@
 })();
 </script>
 <style>
-:root { --berry: #8B2332; --ink: #1F1A18; --hint: #6F6560; --line: #ECE7E3; color-scheme: only light; }
+:root { color-scheme: only light; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html[data-jump] .page { visibility: hidden; }
-html { background: #FFFFFF; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #FFFFFF; color: var(--ink);
-       font: 400 17px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-       -webkit-font-smoothing: antialiased; }
-.page { max-width: 440px; margin: 0 auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
-        justify-content: center; align-items: stretch;
-        padding: max(28px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)); text-align: center; }
-.icon { width: 120px; height: 120px; border-radius: 27px; margin: 0 auto; display: block;
-        box-shadow: 0 6px 18px rgba(139, 35, 50, .18); }
-h1 { margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800; }
-.sub { margin: 8px 0 0; color: var(--hint); font-size: 16px; }
-.v { display: none; }
-html[data-k="all"] .v-all, html[data-k="scooter"] .v-scooter, html[data-k="laundry"] .v-laundry, html[data-k="massage"] .v-massage { display: inline; }
-ul.points { list-style: none; padding: 0; margin: 24px auto 0; text-align: left; display: inline-block; }
-ul.points li { position: relative; padding: 7px 0 7px 30px; font-size: 16.5px; }
-ul.points li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 14px; height: 8px;
-                       border-left: 3px solid var(--berry); border-bottom: 3px solid var(--berry); transform: rotate(-45deg); }
-.cta { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
-.store { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 12px 20px;
-         border-radius: 16px; background: #111111; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; }
-.store:active { transform: scale(.985); }
-.store svg { width: 24px; height: 24px; flex: none; }
-.store small { display: block; font-weight: 500; font-size: 12px; opacity: .8; letter-spacing: .02em; }
-.store span { text-align: left; line-height: 1.15; }
+html, body { margin: 0; background: #FFFFFF; -webkit-text-size-adjust: 100%; }
+body { font: 400 16px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); }
+.icon { position: relative; z-index: 2; width: 84px; height: 84px; border-radius: 19px; display: block;
+        box-shadow: 0 8px 22px rgba(139, 35, 50, .22); margin-bottom: -34px; }
+.phone { position: relative; z-index: 1; display: block; height: min(60svh, 540px); width: auto; max-width: 78vw; object-fit: contain; }
+.cta { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; }
+.badge { display: block; line-height: 0; border-radius: 12px; }
+.badge img { display: block; }
+#ios img { height: 56px; width: auto; }
+#android img { height: 82px; width: auto; margin: -13px -4px; }   /* Google's badge picture carries its own padding */
 html[data-os="ios"] #android, html[data-os="android"] #ios { display: none; }
-.other { margin-top: 12px; font-size: 14px; color: var(--hint); }
-.other a { color: var(--ink); }
-html[data-os="other"] .other { display: none; }
-.offer { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; font-size: 15px; color: var(--ink); }
-.offer b { color: var(--berry); letter-spacing: .03em; }
-.foot { margin-top: auto; padding-top: 28px; font-size: 13px; color: var(--hint); }
-.foot a { color: var(--hint); }
-:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; border-radius: 10px; }
+:focus-visible { outline: 3px solid #8B2332; outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main class="page">
-  <img class="icon" src="icon.png" width="120" height="120" alt="Lunga">
+  <img class="icon" src="icon.png" width="84" height="84" alt="Lunga">
+  <img class="phone" src="phone.webp" width="540" height="1130" alt="The Lunga app: local scooters, laundry and massage on a map of Canggu">
   <div class="cta">
-    <a class="store" id="ios" href="https://apps.apple.com/app/id6827905890" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-      <span><small>Download on the</small>App Store</span>
-    </a>
-    <a class="store" id="android" href="https://play.google.com/store/apps/details?id=app.lunga" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-      <span><small>Get it on</small>Google Play</span>
-    </a>
+    <a class="badge" id="ios" href="https://apps.apple.com/app/id6827905890" rel="noopener"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="250" height="83" alt="Download on the App Store"></a>
+    <a class="badge" id="android" href="https://play.google.com/store/apps/details?id=app.lunga" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a>
   </div>
 </main>
 
