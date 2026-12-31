@@ -123,12 +123,13 @@ html[data-os="other"] .other { display: none; }
 
   // Meta ads on a phone: open that phone's own store straight away, once the page has loaded (so Meta still counts the
   // visit). Counted as claim_tap with the source ending :ios-auto or :android-auto, so jumps aren't mixed up with taps.
-  // If the store doesn't open, or the visitor comes back, the page shows after a moment.
+  // If the store doesn't open, or the visitor comes back, the page shows after 3 seconds (some browsers, like
+  // DuckDuckGo, first ask "Open in another app?", and the page stays blank behind that question).
   var html = document.documentElement;
   if (html.getAttribute("data-jump")) {
     var os = html.getAttribute("data-os");
     var reveal = function () { html.removeAttribute("data-jump"); };
-    setTimeout(reveal, 1500);
+    setTimeout(reveal, 3000);
     window.addEventListener("pageshow", function (e) { if (e.persisted) reveal(); });
     var go = function () {
       track("claim_tap", source.slice(0, 45) + ":" + os + "-auto");
