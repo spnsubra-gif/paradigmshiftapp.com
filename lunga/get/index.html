@@ -11,7 +11,8 @@
 <link rel="icon" href="icon.png">
 <script>
 // Set before the page draws: which service the ad was about (?ref=gads-massage and so on) and which phone this is,
-// so the right line and the right store button show at once. No automatic jump to a store: the visitor taps.
+// so the right line and the right store button show at once. Google ads: no automatic jump to a store (Google treats
+// that as a redirect), the visitor taps. Meta ads (ref starting with "meta") on a phone: straight to the store (31 Dec).
 (function () {
   var d = document.documentElement, k = "all", os = "other";
   try { var m = (new URLSearchParams(location.search).get("ref") || "").toLowerCase().match(/scooter|laundry|massage/); if (m) k = m[0]; } catch (e) {}
@@ -19,12 +20,14 @@
   if (/android/i.test(ua)) os = "android";
   else if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) os = "ios";
   d.setAttribute("data-k", k); d.setAttribute("data-os", os);
+  try { var r = (new URLSearchParams(location.search).get("ref") || "").toLowerCase(); if (/^meta/.test(r) && os !== "other") d.setAttribute("data-jump", "1"); } catch (e) {}
 })();
 </script>
 <style>
 :root { --berry: #8B2332; --ink: #1F1A18; --hint: #6F6560; --line: #ECE7E3; color-scheme: only light; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html[data-jump] .page { visibility: hidden; }
 html { background: #FFFFFF; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #FFFFFF; color: var(--ink);
        font: 400 17px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -117,6 +120,22 @@ html[data-os="other"] .other { display: none; }
   $("android").href = play; $("android-alt").href = play;
   ["ios", "ios-alt"].forEach(function (id) { $(id).addEventListener("click", function () { track("claim_tap", source.slice(0, 50) + ":ios"); }); });
   ["android", "android-alt"].forEach(function (id) { $(id).addEventListener("click", function () { track("claim_tap", source.slice(0, 46) + ":android"); }); });
+
+  // Meta ads on a phone: open that phone's own store straight away, once the page has loaded (so Meta still counts the
+  // visit). Counted as claim_tap with the source ending :ios-auto or :android-auto, so jumps aren't mixed up with taps.
+  // If the store doesn't open, or the visitor comes back, the page shows after a moment.
+  var html = document.documentElement;
+  if (html.getAttribute("data-jump")) {
+    var os = html.getAttribute("data-os");
+    var reveal = function () { html.removeAttribute("data-jump"); };
+    setTimeout(reveal, 1500);
+    window.addEventListener("pageshow", function (e) { if (e.persisted) reveal(); });
+    var go = function () {
+      track("claim_tap", source.slice(0, 45) + ":" + os + "-auto");
+      setTimeout(function () { location.replace($(os).href); }, 120);
+    };
+    if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+  }
 })();
 </script>
 </body>
